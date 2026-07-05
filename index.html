@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>MVA 刷题 - Multivariable & Vector Analysis</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;background:#f8f9fa;color:#1a1a2e;min-height:100dvh;-webkit-tap-highlight-color:transparent;user-select:none}
+.container{max-width:480px;margin:0 auto;padding:12px 16px 24px}
+.header{text-align:center;padding:16px 0 8px}
+.header h1{font-size:22px;font-weight:700}
+.header .sub{font-size:13px;color:#555;margin-top:2px}
+.progress-wrap{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.progress-bar{flex:1;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:#2563eb;border-radius:3px;transition:width .3s}
+.progress-text{font-size:13px;color:#555;white-space:nowrap;min-width:44px;text-align:right}
+.badge-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:11px;padding:3px 10px;border-radius:99px;background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe;font-weight:600}
+.badge.imp{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.q-card{background:#fff;border-radius:16px;padding:20px 18px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:12px;border:1px solid #e5e7eb;min-height:320px}
+.q-type{font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.q-title{font-size:17px;line-height:1.6;font-weight:600;margin-bottom:16px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:block;width:100%;text-align:left;padding:14px 16px;font-size:16px;font-weight:500;border:2px solid #e5e7eb;border-radius:12px;background:#fff;color:#1a1a2e;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+.opt-btn:active{transform:scale(.98);background:#f0f5ff}
+.opt-btn.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.opt-btn.wrong{border-color:#dc2626;background:#fef2f2;color:#b91c1c}
+.opt-btn.show-correct{border-color:#16a34a;background:#f0fdf4}
+.opt-btn:disabled{pointer-events:none;opacity:.85}
+.fill-input{width:100%;font-size:18px;padding:14px 16px;border:2px solid #e5e7eb;border-radius:12px;font-family:inherit;outline:none}
+.fill-input:focus{border-color:#2563eb}
+.fill-submit{width:100%;margin-top:12px;padding:14px;font-size:17px;font-weight:700;background:#2563eb;color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:inherit}
+.fill-submit:active{opacity:.8}
+.explain{margin-top:16px;padding:14px 16px;background:#fffbeb;border-radius:12px;border:1px solid #fde68a;display:none;font-size:15px;line-height:1.7}
+.explain.show{display:block}
+.explain strong{color:#92400e}
+.explain .ref{font-size:12px;color:#a16207;margin-top:6px;display:block}
+.bottom-bar{display:flex;gap:10px;margin-top:4px}
+.btn{flex:1;padding:14px;font-size:16px;font-weight:700;border:none;border-radius:12px;cursor:pointer;font-family:inherit;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-next{background:#2563eb;color:#fff}
+.btn-prev{background:#e5e7eb;color:#1a1a2e}
+.btn-reset{background:#fff;border:2px solid #e5e7eb;color:#555;font-size:14px;padding:10px}
+.finish{text-align:center;padding:40px 20px}
+.finish h2{font-size:28px;margin-bottom:8px}
+.finish .score{font-size:56px;font-weight:800;margin:16px 0}
+.finish .stat-row{display:flex;justify-content:center;gap:24px;margin:12px 0}
+.finish .stat{text-align:center}
+.finish .stat .n{font-size:28px;font-weight:700}
+.finish .stat .l{font-size:13px;color:#555}
+.home{text-align:center;padding:24px 0}
+.home h2{font-size:22px;margin-bottom:4px}
+.home p{font-size:14px;color:#555;margin-bottom:20px}
+.filter-section{margin-bottom:20px}
+.filter-section h3{font-size:14px;color:#555;margin-bottom:8px;text-align:left}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:8px 14px;border-radius:99px;border:2px solid #e5e7eb;background:#fff;cursor:pointer;font-weight:600;font-family:inherit}
+.chip.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.chip:active{transform:scale(.95)}
+.btn-start{width:100%;padding:16px;font-size:18px;font-weight:700;background:#2563eb;color:#fff;border:none;border-radius:14px;cursor:pointer;font-family:inherit;margin-top:12px}
+.btn-start:active{opacity:.8}
+.btn-wrong{width:100%;padding:14px;font-size:16px;font-weight:600;background:#fff;color:#dc2626;border:2px solid #dc2626;border-radius:14px;cursor:pointer;font-family:inherit;margin-top:8px}
+.hidden{display:none!important}
+.wrong-item{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #e5e7eb;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.wrong-item .q{font-size:15px;font-weight:600}
+.wrong-item .a{font-size:14px;margin-top:4px;color:#dc2626}
+.wrong-item .a span{color:#16a34a}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+</head>
+<body>
+<div class="container">
+<div id="homeScreen">
+<div class="home">
+<div style="font-size:56px;margin-bottom:12px">📐</div>
+<h2>Multivariable & Vector Analysis</h2>
+<p>期末复习 · <span id="qTotal">87</span> 题 · 选择 ~85% + 填空 ~15%<br>基于 11 份课件 + 2018-25 真题</p>
+</div>
+<div class="filter-section">
+<h3>📂 按知识点筛选</h3>
+<div class="chip-row" id="topicChips"></div>
+</div>
+<div class="filter-section">
+<h3>⭐ 按重要等级筛选</h3>
+<div class="chip-row" id="starChips">
+<button class="chip active" data-stars="all">全部</button>
+<button class="chip" data-stars="3">⭐⭐⭐ 高频</button>
+<button class="chip" data-stars="2">⭐⭐ 中频</button>
+<button class="chip" data-stars="1">⭐ 低频</button>
+</div>
+</div>
+<p style="font-size:13px;color:#555;margin-top:4px">匹配 <strong id="matchCount">87</strong> 题</p>
+<button class="btn-start" id="btnStart">开始刷题</button>
+<button class="btn-wrong" id="btnWrongHome" style="display:none">📋 错题集 (<span id="wrongCountHome">0</span>)</button>
+</div>
+<div id="quizScreen" class="hidden">
+<div class="header"><h1>MVA 刷题</h1></div>
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="progress-text" id="progressLabel">0/0</div>
+</div>
+<div class="badge-row" id="badgeRow"></div>
+<div class="q-card" id="qCard"></div>
+<div class="bottom-bar">
+<button class="btn btn-prev" id="btnPrev" disabled>上一题</button>
+<button class="btn btn-next" id="btnNext">下一题</button>
+</div>
+<button class="btn btn-reset" id="btnHome" style="width:100%;margin-top:8px">返回首页</button>
+</div>
+<div id="finishScreen" class="hidden">
+<div class="finish" id="finishContent"></div>
+<button class="btn btn-next" id="btnFinishHome" style="width:100%">返回首页</button>
+</div>
+<div id="wrongScreen" class="hidden">
+<div class="header"><h1>📋 错题集</h1></div>
+<div id="wrongContent"></div>
+<button class="btn btn-reset" id="btnWrongBack" style="width:100%;margin-top:8px">返回首页</button>
+<button class="btn btn-reset" id="btnClearWrong" style="width:100%;margin-top:6px;color:#dc2626">清空错题集</button>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+var QDATA = [{"t": "Limits & Continuity", "s": 2, "ty": "mc", "q": "For a function $f: D \\to \\mathbb{R}$ with $D \\subseteq \\mathbb{R}^n$, $\\lim_{x\\to w} f(x) = L$ means:", "o": ["$f(w) = L$", "For every $\\epsilon>0$ there exists $\\delta>0$ such that $0<|x-w|<\\delta \\Rightarrow |f(x)-L|<\\epsilon$", "$f$ is continuous at $w$", "$f(x)$ approaches $w$ as $x$ approaches $L$"], "a": 1, "x": "The $\\epsilon$-$\\delta$ definition extends naturally from single-variable calculus: for every $\\epsilon>0$ there exists $\\delta>0$ such that for all $x\\in D$ with $0<|x-w|<\\delta$, we have $|f(x)-L|<\\epsilon$.", "r": "Lecture 2 - Limits of multivariable functions"}, {"t": "Limits & Continuity", "s": 2, "ty": "mc", "q": "If the limit of a multivariable function $f$ as $x$ approaches $w$ exists, then it is:", "o": ["Not necessarily unique", "Always unique", "Depends on the path", "Equal to $f(w)$"], "a": 1, "x": "Just as in the single-variable case, if the limit exists, it is unique. This is a fundamental property that allows us to talk about THE limit.", "r": "Lecture 2 - Uniqueness of limits"}, {"t": "Limits & Continuity", "s": 2, "ty": "mc", "q": "To prove a multivariable limit does NOT exist, one common technique is:", "o": ["Use L'Hopital's rule", "Find two different paths giving different limits", "Take the derivative", "Apply the squeeze theorem"], "a": 1, "x": "If you can find two different paths approaching the point that give different limit values, then the limit does not exist. This is a key technique in multivariable calculus.", "r": "Lecture 2 - Proving limits don't exist"}, {"t": "Limits & Continuity", "s": 2, "ty": "fill", "q": "A function $f$ is continuous at $w$ if $\\lim_{x\\to w} f(x) =$ ___", "a": "f(w)", "x": "Continuity means the limit equals the function value: $\\lim_{x\\to w} f(x) = f(w)$. This extends the single-variable definition.", "r": "Lecture 2 - Continuity definition"}, {"t": "Partial Derivatives", "s": 3, "ty": "mc", "q": "For $f(x,y)$, the partial derivative $\\frac{\\partial f}{\\partial x}$ is defined as:", "o": ["$\\lim_{h\\to 0}\\frac{f(x,y+h)-f(x,y)}{h}$", "$\\lim_{h\\to 0}\\frac{f(x+h,y)-f(x,y)}{h}$", "$\\frac{df}{dx}$ treating $y$ as a function of $x$", "$\\frac{f(x,y)}{x}$"], "a": 1, "x": "$\\frac{\\partial f}{\\partial x} = \\lim_{h\\to 0}\\frac{f(x+h,y)-f(x,y)}{h}$. We treat $y$ as constant and differentiate with respect to $x$.", "r": "Lecture 3 - Partial derivative definition"}, {"t": "Partial Derivatives", "s": 3, "ty": "mc", "q": "If $f$ and $g$ are functions with existing partial derivatives, then $\\frac{\\partial}{\\partial x_j}(f+g) =$", "o": ["$f_{x_j} \\cdot g_{x_j}$", "$\\frac{\\partial f}{\\partial x_j} + \\frac{\\partial g}{\\partial x_j}$", "$f \\frac{\\partial g}{\\partial x_j} + g \\frac{\\partial f}{\\partial x_j}$", "$\\frac{\\partial f}{\\partial x_j} \\cdot g + f \\cdot \\frac{\\partial g}{\\partial x_j}$"], "a": 1, "x": "The sum rule: $\\frac{\\partial}{\\partial x_j}(f+g) = \\frac{\\partial f}{\\partial x_j} + \\frac{\\partial g}{\\partial x_j}$. For product: $\\frac{\\partial}{\\partial x_j}(fg) = f\\frac{\\partial g}{\\partial x_j} + g\\frac{\\partial f}{\\partial x_j}$.", "r": "Lecture 3 - Properties of partial derivatives"}, {"t": "Partial Derivatives", "s": 3, "ty": "mc", "q": "The equality of mixed partials $\\frac{\\partial^2 f}{\\partial x\\partial y} = \\frac{\\partial^2 f}{\\partial y\\partial x}$ holds:", "o": ["Always", "When both mixed partials exist and are continuous", "Only for polynomial functions", "Never"], "a": 1, "x": "Clairaut's Theorem: if $\\frac{\\partial^2 f}{\\partial x\\partial y}$ and $\\frac{\\partial^2 f}{\\partial y\\partial x}$ are continuous at a point, then they are equal at that point. This condition appeared in exam T/F questions.", "r": "Exam 2024-25 Q1(a)(i) - Mixed partials equality"}, {"t": "Partial Derivatives", "s": 2, "ty": "mc", "q": "For $f(x,y) = x^3y^2$, the partial derivative $\\frac{\\partial f}{\\partial x}$ equals:", "o": ["$3x^2y^2$", "$2x^3y$", "$6x^2y$", "$x^3 \\cdot 2y$"], "a": 0, "x": "Treating $y^2$ as constant: $\\frac{\\partial f}{\\partial x} = 3x^2 \\cdot y^2 = 3x^2y^2$. For $\\frac{\\partial f}{\\partial y} = x^3 \\cdot 2y = 2x^3y$.", "r": "Lecture 3 - Computing partial derivatives"}, {"t": "Partial Derivatives", "s": 2, "ty": "fill", "q": "For $f(x,y,z) = x^2z^2 + y^2z^2 - 4z$, the partial derivative $\\frac{\\partial f}{\\partial z} =$ ___", "a": "2x^2z+2y^2z-4", "x": "$\\frac{\\partial f}{\\partial z} = 2x^2z + 2y^2z - 4$. This function appeared in Exam 2018-19 Q4. Setting all partials to zero finds stationary points.", "r": "Exam 2018-19 Q4 - Computing partial derivatives"}, {"t": "Chain Rule", "s": 3, "ty": "mc", "q": "If $f(x,y)$ has continuous partial derivatives and $x=x(t), y=y(t)$ are differentiable, then $\\frac{df}{dt} =$", "o": ["$\\frac{\\partial f}{\\partial x} + \\frac{\\partial f}{\\partial y}$", "$\\frac{\\partial f}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial f}{\\partial y}\\frac{dy}{dt}$", "$\\frac{\\partial f}{\\partial x}\\frac{\\partial f}{\\partial y}$", "$\\frac{dx}{dt}\\frac{dy}{dt}$"], "a": 1, "x": "The chain rule: $\\frac{df}{dt} = \\frac{\\partial f}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial f}{\\partial y}\\frac{dy}{dt}$. This generalizes to any number of intermediate variables.", "r": "Lecture 4 - The chain rule"}, {"t": "Chain Rule", "s": 3, "ty": "mc", "q": "If $w = w(u,v)$ with $u = y/x$ and $v = xy$, then $\\frac{\\partial w}{\\partial x}$ expressed via chain rule is:", "o": ["$\\frac{\\partial w}{\\partial u} + \\frac{\\partial w}{\\partial v}$", "$-\\frac{y}{x^2}\\frac{\\partial w}{\\partial u} + y\\frac{\\partial w}{\\partial v}$", "$\\frac{1}{x}\\frac{\\partial w}{\\partial u} + x\\frac{\\partial w}{\\partial v}$", "$\\frac{\\partial w}{\\partial u}\\frac{\\partial u}{\\partial x}$ only"], "a": 1, "x": "By chain rule: $\\frac{\\partial w}{\\partial x} = \\frac{\\partial w}{\\partial u}\\frac{\\partial u}{\\partial x} + \\frac{\\partial w}{\\partial v}\\frac{\\partial v}{\\partial x} = \\frac{\\partial w}{\\partial u}(-\\frac{y}{x^2}) + \\frac{\\partial w}{\\partial v}(y)$. This exact question appeared in Exam 2024-25 Q1(b).", "r": "Exam 2024-25 Q1(b) - Chain rule with u=y/x, v=xy"}, {"t": "Chain Rule", "s": 2, "ty": "mc", "q": "The chain rule requires which condition on the partial derivatives?", "o": ["They must be zero", "They must be continuous throughout the region", "They must be equal to each other", "They must be positive"], "a": 1, "x": "The chain rule theorem requires continuous partial derivatives of $f$ with respect to each $x_i$ throughout an open region, and continuous partial derivatives of each $x_j$ with respect to each $t_i$.", "r": "Lecture 4 - Chain rule hypotheses"}, {"t": "Chain Rule", "s": 2, "ty": "fill", "q": "If $w = v^5$ where $v = xy$, and $u = y/x$, then $x\\frac{\\partial w}{\\partial x} + y\\frac{\\partial w}{\\partial y}$ expressed in terms of $v$ equals ___", "a": "10v^5", "x": "From Exam 2024-25 Q1(b)(iii): $\\frac{\\partial w}{\\partial x} = 5v^4 \\cdot y = 5x^4y^5$, $\\frac{\\partial w}{\\partial y} = 5v^4 \\cdot x = 5x^5y^4$. So $x\\frac{\\partial w}{\\partial x} + y\\frac{\\partial w}{\\partial y} = 5x^5y^5 + 5x^5y^5 = 10x^5y^5 = 10v^5$.", "r": "Exam 2024-25 Q1(b)(iii) - Chain rule computation"}, {"t": "Directional Derivatives", "s": 3, "ty": "mc", "q": "The directional derivative $D_u f(x)$ at $x$ in direction $u$ (unit vector) is defined as:", "o": ["$\\nabla f(x)$", "$\\lim_{h\\to 0}\\frac{f(x_1+hu_1,\\ldots,x_n+hu_n)-f(x_1,\\ldots,x_n)}{h}$", "$\\frac{\\partial f}{\\partial x_1}$", "$f(x+u)-f(x)$"], "a": 1, "x": "$D_u f(x) = \\lim_{h\\to 0}\\frac{f(x_1+hu_1,\\ldots,x_n+hu_n)-f(x_1,\\ldots,x_n)}{h}$. It measures the rate of change of $f$ in direction $u$.", "r": "Lecture 5 - Directional derivative definition"}, {"t": "Directional Derivatives", "s": 3, "ty": "mc", "q": "If all partial derivatives of $f$ at $a$ exist and $u$ is a unit vector, then $D_u f(a) =$", "o": ["$\\nabla f(a) \\times u$", "$\\nabla f(a) \\cdot u = u_1 f_{x_1}(a) + \\cdots + u_n f_{x_n}(a)$", "$|\\nabla f(a)|$", "$\\nabla f(a) + u$"], "a": 1, "x": "$D_u f(a) = \\nabla f(a) \\cdot u = u_1 f_{x_1}(a) + \\cdots + u_n f_{x_n}(a) = |\\nabla f(a)|\\cos(\\theta)$, where $\\theta$ is the angle between $\\nabla f(a)$ and $u$.", "r": "Lecture 6 - Directional derivatives as dot products"}, {"t": "Directional Derivatives", "s": 3, "ty": "mc", "q": "The maximum value of the directional derivative $D_u f(a)$ over all unit vectors $u$ is:", "o": ["$0$", "$|\\nabla f(a)|$", "$\\nabla f(a)$", "$f(a)$"], "a": 1, "x": "Since $D_u f(a) = |\\nabla f(a)|\\cos(\\theta)$, the maximum occurs when $\\cos(\\theta)=1$, i.e., when $u$ is in the direction of $\\nabla f(a)$. The maximum value is $|\\nabla f(a)|$.", "r": "Lecture 6/7 - Maximum directional derivative"}, {"t": "Directional Derivatives", "s": 3, "ty": "mc", "q": "Find the directional derivative of $f(x,y,z) = (y^3+\\cos(z))e^{-x}$ at $(1,2,\\pi)$ towards $(2,2,2)$:", "o": ["First find the direction vector $(1,0,2-\\pi)$ and normalize", "Simply evaluate $\\nabla f(1,2,\\pi)$", "Use the gradient at $(2,2,2)$", "Take $f(2,2,2)-f(1,2,\\pi)$"], "a": 0, "x": "Direction vector = $(2,2,2)-(1,2,\\pi) = (1,0,2-\\pi)$. Normalize: $u = (1,0,2-\\pi)/|(1,0,2-\\pi)|$. Then compute $\\nabla f(1,2,\\pi) \\cdot u$. From Exam 2018-19 Q1.", "r": "Exam 2018-19 Q1 - Directional derivative computation"}, {"t": "Directional Derivatives", "s": 2, "ty": "mc", "q": "If $\\nabla f(a) \\cdot u = 0$ for a unit vector $u$, this means:", "o": ["$f$ has a maximum at $a$", "$f$ is constant in direction $u$ at $a$ (to first order)", "$f$ is increasing fastest in direction $u$", "$u$ is not a valid direction"], "a": 1, "x": "When $\\nabla f(a) \\cdot u = 0$, the directional derivative is zero, meaning $f$ is instantaneously constant in direction $u$. This occurs when $u$ is perpendicular to the gradient.", "r": "Lecture 6 - Zero directional derivative"}, {"t": "Differentiability & Tangent Planes", "s": 3, "ty": "mc", "q": "A function $f$ of $n$ variables is differentiable at a point $p$ if:", "o": ["$f$ is continuous at $p$", "All partial derivatives $f_{x_i}$ exist and are continuous at $p$", "$f$ has a limit at $p$", "$\\nabla f(p) = 0$"], "a": 1, "x": "If all partial derivatives $f_{x_i}$ are continuous at $p$ for all $i \\in \\{1,\\ldots,n\\}$, then $f$ is differentiable at $p$. This is a sufficient condition (not necessary).", "r": "Lecture 7 - Differentiability definition"}, {"t": "Differentiability & Tangent Planes", "s": 3, "ty": "mc", "q": "The equation of the tangent plane to $z = f(x,y)$ at $(x_0,y_0,z_0)$ is:", "o": ["$z = f(x_0,y_0)$", "$z - z_0 = f_x(x_0,y_0)(x-x_0) + f_y(x_0,y_0)(y-y_0)$", "$x + y + z = 0$", "$z = f_x x + f_y y$"], "a": 1, "x": "The tangent plane: $z - z_0 = f_x(x_0,y_0)(x-x_0) + f_y(x_0,y_0)(y-y_0)$. This generalizes the tangent line from single-variable calculus.", "r": "Lecture 7 - Tangent plane equation"}, {"t": "Differentiability & Tangent Planes", "s": 3, "ty": "mc", "q": "For the surface $8z = 2x^2 + 8y^2 + 42$, the tangent plane at $(2,1,2)$ has equation:", "o": ["$8(z-2) = 4x(x-2) + 16y(y-1)$", "$z-2 = \\frac{1}{2}(x-2) + 2(y-1)$", "$z = x + 2y$", "$z-2 = (x-2) + 4(y-1)$"], "a": 1, "x": "Rewrite as $z = \\frac{1}{4}x^2 + y^2 + \\frac{21}{4}$. Then $z_x(2,1) = \\frac{1}{2}$, $z_y(2,1) = 2$. Tangent plane: $z-2 = \\frac{1}{2}(x-2) + 2(y-1)$. From Exam 2018-19 Q3.", "r": "Exam 2018-19 Q3 - Tangent plane computation"}, {"t": "Differentiability & Tangent Planes", "s": 2, "ty": "mc", "q": "The gradient $\\nabla f(a)$ is perpendicular to:", "o": ["The tangent plane at $a$", "The level set of $f$ through $a$", "The $z$-axis", "The direction of steepest descent"], "a": 1, "x": "$\\nabla f(a)$ is perpendicular to the level set (contour/level surface) of $f$ through $a$. The tangent plane to the level surface is orthogonal to the gradient.", "r": "Lecture 7 - Gradient and level sets"}, {"t": "Differentiability & Tangent Planes", "s": 2, "ty": "fill", "q": "At a point on a surface $g(x,y,z)=0$, the normal vector to the surface is given by ___", "a": "nabla g", "x": "The gradient $\\nabla g$ is normal to the surface $g(x,y,z)=0$. The tangent plane equation is $\\nabla g(p) \\cdot (x-p_1, y-p_2, z-p_3) = 0$.", "r": "Lecture 7 - Normal vector to surface"}, {"t": "Stationary Points & Classification", "s": 3, "ty": "mc", "q": "A stationary point of $f(x,y)$ satisfies:", "o": ["$f(x,y) = 0$", "$\\nabla f(x,y) = \\mathbf{0}$ (all first partials are zero)", "The Hessian is zero", "$f$ is not differentiable"], "a": 1, "x": "A stationary (critical) point satisfies $f_x = 0$ and $f_y = 0$. These are candidates for local extrema or saddle points.", "r": "Lecture 8 - Stationary points"}, {"t": "Stationary Points & Classification", "s": 3, "ty": "mc", "q": "For $n=2$, if $H$ is the Hessian at a stationary point with $\\det(H) \\neq 0$, a local minimum has:", "o": ["$\\det(H) < 0$", "$\\det(H_1) > 0$ and $\\det(H) > 0$", "$\\det(H_1) < 0$ and $\\det(H) > 0$", "$\\det(H) < 0$ regardless of $H_1$"], "a": 1, "x": "Leading minor test: Local minimum if $\\det(H_1) > 0$ ($f_{xx} > 0$) AND $\\det(H) > 0$. Local maximum if $\\det(H_1) < 0$ AND $\\det(H) > 0$. Saddle point if $\\det(H) < 0$.", "r": "Lecture 8 - Leading minor test (n=2)"}, {"t": "Stationary Points & Classification", "s": 3, "ty": "mc", "q": "If $\\det(H) < 0$ at a stationary point $(a,b)$ of $f(x,y)$, the point is:", "o": ["A local minimum", "A local maximum", "A saddle point", "Cannot be determined"], "a": 2, "x": "When $\\det(H) < 0$, the stationary point is a saddle point — a point that is a minimum in one direction and a maximum in another. The Hessian is indefinite.", "r": "Lecture 8 - Saddle point criterion"}, {"t": "Stationary Points & Classification", "s": 3, "ty": "mc", "q": "For $f(x,y,z) = x^2z^2 + y^2z^2 - 4z$, the stationary points satisfy:", "o": ["$x=0, y=0, z$ arbitrary", "$xz^2=0, yz^2=0, 2z(x^2+y^2)=4$", "$x=1, y=1, z=1$", "No stationary points exist"], "a": 1, "x": "$f_x = 2xz^2 = 0$, $f_y = 2yz^2 = 0$, $f_z = 2z(x^2+y^2) - 4 = 0$. From $f_z=0$, $z \\neq 0$ (since $4 \\neq 0$). So $x=0, y=0$. Then $2z(0)-4=0$ has no solution for $z$. Actually, let's recheck: if $x=0,y=0$, then $f_z = -4 \\neq 0$. So no stationary points! From Exam 2018-19 Q4.", "r": "Exam 2018-19 Q4 - Stationary points in R³"}, {"t": "Stationary Points & Classification", "s": 2, "ty": "mc", "q": "The Hessian matrix $H(a,b)$ of $f(x,y)$ is:", "o": ["$\\begin{pmatrix} f_x & f_y \\\\ f_x & f_y \\end{pmatrix}$", "$\\begin{pmatrix} f_{xx} & f_{xy} \\\\ f_{yx} & f_{yy} \\end{pmatrix}$", "$\\begin{pmatrix} f_{xx} & 0 \\\\ 0 & f_{yy} \\end{pmatrix}$", "$(f_{xx} + f_{yy})$"], "a": 1, "x": "The Hessian is the matrix of second-order partial derivatives: $H = \\begin{pmatrix} f_{xx} & f_{xy} \\\\ f_{yx} & f_{yy} \\end{pmatrix}$. By Clairaut's theorem, $f_{xy}=f_{yx}$ when continuous.", "r": "Lecture 8 - Hessian matrix"}, {"t": "Stationary Points & Classification", "s": 2, "ty": "fill", "q": "For $f(x,y)$, if $f_{xx}(a,b) < 0$ and $f_{xx}f_{yy} - f_{xy}^2 > 0$ at a stationary point $(a,b)$, then $(a,b)$ is a local ___", "a": "maximum", "x": "$\\det(H_1) = f_{xx} < 0$ and $\\det(H) = f_{xx}f_{yy} - f_{xy}^2 > 0$ → local maximum. This is the leading minor test.", "r": "Lecture 8 - Local maximum conditions"}, {"t": "Double & Multiple Integrals", "s": 3, "ty": "mc", "q": "For a double integral over a non-rectangular domain, the limits of integration:", "o": ["Are always constants", "May depend on the other variable (e.g., inner integral limits are functions of the outer variable)", "Must be the same for both variables", "Are always from $0$ to $1$"], "a": 1, "x": "For non-rectangular domains, the inner integral's limits may be functions of the outer variable. The outer integral must have constant limits.", "r": "Lecture 9 - Double integrals over non-rectangular domains"}, {"t": "Double & Multiple Integrals", "s": 3, "ty": "mc", "q": "Fubini's theorem for double integrals states that under appropriate conditions:", "o": ["$\\iint f dA = \\int(\\int f dx)dy$ only if the domain is rectangular", "$\\iint f dA$ can be computed as an iterated integral in either order", "Double integrals cannot be computed as iterated integrals", "$\\iint f dA = f(a,b) \\cdot \\text{Area}$"], "a": 1, "x": "Fubini's theorem: if $f$ is continuous, the double integral equals the iterated integral and can be computed in either order (provided the limits are set correctly).", "r": "Lecture 10 - Fubini's theorem"}, {"t": "Double & Multiple Integrals", "s": 3, "ty": "mc", "q": "If $f(x,y) = F(x)G(y)$ and the domain is a rectangle $[a,b]\\times[c,d]$, then:", "o": ["The integral cannot be simplified", "$\\iint_R f dA = (\\int_a^b F(x)dx)(\\int_c^d G(y)dy)$", "$\\iint_R f dA = \\int_a^b F(x)dx + \\int_c^d G(y)dy$", "$\\iint_R f dA = F(b)G(d) - F(a)G(c)$"], "a": 1, "x": "When the integrand is a product of single-variable functions AND the limits are constant, the double integral factors as a product of single integrals. This was proved step-by-step in Exam 2021-22 Q1(b).", "r": "Lecture 10 / Exam 2021-22 Q1(b) - Product of integrals"}, {"t": "Double & Multiple Integrals", "s": 2, "ty": "mc", "q": "To evaluate $\\iint_D g dA$ where $D=[-1,1]^2$ and $g(x,y)=x^2-x^2y-y+1$:", "o": ["Use polar coordinates", "Compute iterated integral: $\\int_{-1}^1\\int_{-1}^1 (x^2-x^2y-y+1) dx dy$", "$g$ is not integrable on $D$", "Use substitution $u=x+y, v=x-y$"], "a": 1, "x": "Since $D$ is rectangular, compute $\\int_{-1}^1\\int_{-1}^1 (x^2-x^2y-y+1) dx dy$. This was Exam 2021-22 Q1(c). Integrate first w.r.t $x$, then $y$.", "r": "Exam 2021-22 Q1(c) - Double integral on rectangle"}, {"t": "Double & Multiple Integrals", "s": 2, "ty": "fill", "q": "When the integrand separates as $f(x)g(y)$ and the limits are constants, the double integral equals the ___ of two single integrals.", "a": "product", "x": "$\\iint_{[a,b]\\times[c,d]} F(x)G(y) dA = (\\int_a^b F(x)dx)(\\int_c^d G(y)dy)$. The product of single integrals.", "r": "Lecture 10 - Separation of variables in double integrals"}, {"t": "Change of Variables & Jacobian", "s": 3, "ty": "mc", "q": "Under the substitution $x=x(u,v), y=y(u,v)$, the area element transforms as $dxdy =$", "o": ["$du dv$", "$\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| du dv$", "$\\frac{\\partial(u,v)}{\\partial(x,y)} du dv$", "$\\frac{dx}{du}\\frac{dy}{dv} du dv$"], "a": 1, "x": "$dxdy = \\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| du dv$, where the Jacobian $\\frac{\\partial(x,y)}{\\partial(u,v)} = \\det\\begin{pmatrix} x_u & x_v \\\\ y_u & y_v \\end{pmatrix} = x_u y_v - x_v y_u$.", "r": "Lecture 11 - Change of variables and Jacobian"}, {"t": "Change of Variables & Jacobian", "s": 3, "ty": "mc", "q": "For the change to polar coordinates $x = r\\cos\\theta, y = r\\sin\\theta$, the Jacobian is:", "o": ["$r$", "$r^2$", "$1/r$", "$\\cos\\theta\\sin\\theta$"], "a": 0, "x": "$\\frac{\\partial(x,y)}{\\partial(r,\\theta)} = \\det\\begin{pmatrix} \\cos\\theta & -r\\sin\\theta \\\\ \\sin\\theta & r\\cos\\theta \\end{pmatrix} = r\\cos^2\\theta + r\\sin^2\\theta = r$. So $dxdy = r dr d\\theta$.", "r": "Lecture 11 - Polar coordinates Jacobian"}, {"t": "Change of Variables & Jacobian", "s": 3, "ty": "mc", "q": "For the change to cylindrical coordinates $(r,\\theta,z)$, the volume element is:", "o": ["$dr d\\theta dz$", "$r dr d\\theta dz$", "$r^2 dr d\\theta dz$", "$\\sin\\phi dr d\\theta dz$"], "a": 1, "x": "Cylindrical: $x=r\\cos\\theta, y=r\\sin\\theta, z=z$. Jacobian = $r$. So $dV = r dr d\\theta dz$. This is used extensively in triple integral exam questions.", "r": "Lecture 11 / Exam 2018-19 Q9 - Cylindrical coordinates"}, {"t": "Change of Variables & Jacobian", "s": 2, "ty": "mc", "q": "For the transformation $x = pu+qv, y = ru+sv$, the Jacobian $\\frac{\\partial(x,y)}{\\partial(u,v)}$ equals:", "o": ["$p+q+r+s$", "$ps - qr$", "$pr + qs$", "$(p+q)(r+s)$"], "a": 1, "x": "$x_u = p, x_v = q, y_u = r, y_v = s$. Jacobian = $x_u y_v - x_v y_u = ps - qr$. This appeared in Exam 2022-23 Q3(a).", "r": "Exam 2022-23 Q3(a) - Jacobian of linear transformation"}, {"t": "Change of Variables & Jacobian", "s": 2, "ty": "fill", "q": "In polar coordinates, the area element $dA =$ ___ $dr d\\theta$", "a": "r", "x": "$dA = r dr d\\theta$. The factor $r$ comes from the Jacobian of the polar coordinate transformation.", "r": "Lecture 11 - Polar area element"}, {"t": "Lagrange Multipliers", "s": 3, "ty": "mc", "q": "To maximize $f(x,y)$ subject to $g(x,y)=0$ using Lagrange multipliers, we solve:", "o": ["$f(x,y)=0$", "$\\nabla f = \\lambda \\nabla g$ and $g=0$", "$\\nabla f = 0$", "$f = g$"], "a": 1, "x": "Lagrange multiplier method: solve $\\nabla f = \\lambda \\nabla g$ together with $g(x,y)=0$. This gives $f_x = \\lambda g_x$, $f_y = \\lambda g_y$, and $g=0$.", "r": "Exam 2022-23 - Lagrange multipliers"}, {"t": "Lagrange Multipliers", "s": 3, "ty": "mc", "q": "To maximize box volume $V=xyz$ with corner on $x^2+y^2+z=1$, the Lagrangian is:", "o": ["$L = xyz$", "$L = xyz - \\lambda(x^2+y^2+z-1)$", "$L = xyz + \\lambda(x^2+y^2+z-1)$", "$L = x^2+y^2+z-1 - \\lambda xyz$"], "a": 1, "x": "The Lagrangian is $L(x,y,z,\\lambda) = f - \\lambda g = xyz - \\lambda(x^2+y^2+z-1)$. From $\\nabla L = 0$, we get $yz=2\\lambda x$, $xz=2\\lambda y$, $xy=\\lambda$, and the constraint. From Exam 2024-25 Q2(a).", "r": "Exam 2024-25 Q2(a) - Lagrange multiplier setup"}, {"t": "Lagrange Multipliers", "s": 2, "ty": "mc", "q": "For maximizing a ring's area with radii constraint $R_1 R_2 = 1/2$, the Lagrangian setup uses:", "o": ["$A = \\pi(R_2^2-R_1^2)$ subject to $R_1 R_2 = 1/2$", "$A = 2\\pi(R_2-R_1)$", "$A = \\pi R_1 R_2$", "$A = (R_2-R_1)^2$"], "a": 0, "x": "The ring area $A = \\pi(R_2^2-R_1^2)$ with constraint $R_1 R_2 = 1/2$. Using Lagrange multipliers: set up $L = \\pi(R_2^2-R_1^2) - \\lambda(R_1R_2-1/2)$. From Exam 2022-23 Q1.", "r": "Exam 2022-23 Q1 - Ring area optimization"}, {"t": "Lagrange Multipliers", "s": 2, "ty": "fill", "q": "In the Lagrange multiplier method, the scalar $\\lambda$ is called the Lagrange ___", "a": "multiplier", "x": "$\\lambda$ is the Lagrange multiplier. It represents the rate of change of the optimal value with respect to the constraint constant.", "r": "Lagrange multiplier concept"}, {"t": "Vector Fields & Conservative", "s": 3, "ty": "mc", "q": "A $C^1$ vector field $\\mathbf{F}: W \\to \\mathbb{R}^3$ is conservative if:", "o": ["$\\nabla \\cdot \\mathbf{F} = 0$", "$\\mathbf{F} = \\nabla\\phi$ for some scalar function $\\phi$", "$\\mathbf{F}$ is constant", "$\\nabla \\times \\mathbf{F} \\neq 0$"], "a": 1, "x": "A vector field $\\mathbf{F}$ is conservative (gradient field) if there exists a scalar potential $\\phi$ such that $\\mathbf{F} = \\nabla\\phi$. On simply connected domains, this is equivalent to $\\nabla\\times\\mathbf{F} = 0$.", "r": "Exam 2018-19 Q7 - Conservative vector fields"}, {"t": "Vector Fields & Conservative", "s": 3, "ty": "mc", "q": "To determine if $\\mathbf{F}(x,y,z) = 4xz\\mathbf{i} + 6y\\mathbf{j} + 84z\\mathbf{k}$ is conservative:", "o": ["Check $\\nabla\\times\\mathbf{F} = 0$", "Check $\\nabla\\cdot\\mathbf{F} = 0$", "Check $\\mathbf{F}$ is constant", "Integrate each component"], "a": 0, "x": "Compute curl: $\\nabla\\times\\mathbf{F}$. If curl = 0 everywhere on a simply connected domain, then $\\mathbf{F}$ is conservative. For this field: $\\nabla\\times\\mathbf{F} = (0-0)\\mathbf{i} + (0-0)\\mathbf{j} + (0-0)\\mathbf{k} = \\mathbf{0}$, so it IS conservative. From Exam 2018-19 Q7.", "r": "Exam 2018-19 Q7 - Testing conservative fields"}, {"t": "Vector Fields & Conservative", "s": 3, "ty": "mc", "q": "For $\\mathbf{F}(x,y)=xy\\mathbf{i}+y\\mathbf{j}$, which statement is true?", "o": ["$\\mathbf{F}$ is conservative because line integrals over ellipses are zero", "$\\mathbf{F}$ is NOT conservative — zero line integrals over ellipses do NOT prove conservativity on $\\mathbb{R}^2$", "$\\mathbf{F}$ is always conservative", "$\\mathbf{F}$ has a potential $xy$"], "a": 1, "x": "The line integral being zero over a specific family of curves (ellipses) does NOT prove the field is conservative everywhere. Conservativity requires zero integral over ALL closed curves, or $\\nabla\\times\\mathbf{F}=0$ on a simply connected domain. From Exam 2020-21 Q2(a).", "r": "Exam 2020-21 Q2(a) - Conservative field proof"}, {"t": "Vector Fields & Conservative", "s": 2, "ty": "mc", "q": "If $\\mathbf{F}$ is conservative with potential $\\phi$, the line integral $\\int_C \\mathbf{F}\\cdot d\\mathbf{r}$ equals:", "o": ["$0$ always", "$\\phi(\\text{end}) - \\phi(\\text{start})$", "$\\phi(\\text{start}) + \\phi(\\text{end})$", "$\\nabla\\phi$"], "a": 1, "x": "Fundamental Theorem of Line Integrals: $\\int_C \\nabla\\phi \\cdot d\\mathbf{r} = \\phi(\\text{endpoint}) - \\phi(\\text{startpoint})$. The integral is path-independent for conservative fields.", "r": "Conservative fields - Fundamental Theorem"}, {"t": "Vector Fields & Conservative", "s": 2, "ty": "fill", "q": "For a $C^1$ vector field $\\mathbf{F}$ on a simply connected domain, $\\mathbf{F}$ is conservative if and only if $\\nabla \\times \\mathbf{F} =$ ___", "a": "0", "x": "$\\nabla\\times\\mathbf{F} = \\mathbf{0}$ (zero curl) is necessary and sufficient for conservativity on simply connected domains.", "r": "Curl test for conservative fields"}, {"t": "Line Integrals & Green", "s": 3, "ty": "mc", "q": "Green's Theorem states that for a positively oriented closed curve $C$ bounding region $D$:", "o": ["$\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_D (\\nabla\\times\\mathbf{F}) dA$", "$\\oint_C P dx + Q dy = \\iint_D (\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}) dA$", "$\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = 0$", "$\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_D \\nabla\\cdot\\mathbf{F} dA$"], "a": 1, "x": "Green's Theorem: $\\oint_C P dx + Q dy = \\iint_D (\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}) dA$. The curve must be positively oriented (counter-clockwise). This is the 2D special case of Stokes.", "r": "Exam 2018-19 Q10 - Green's Theorem"}, {"t": "Line Integrals & Green", "s": 3, "ty": "mc", "q": "Using Green's theorem, $\\oint_C y^2 dx + 2xy dy$ over the unit circle equals:", "o": ["$0$", "$\\pi$", "$2\\pi$", "Cannot be evaluated"], "a": 0, "x": "$P=y^2, Q=2xy$. Then $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = 2y - 2y = 0$. By Green's theorem, the integral = $\\iint_D 0 dA = 0$. From Exam 2018-19 Q10(b).", "r": "Exam 2018-19 Q10(b) - Line integral via Green's theorem"}, {"t": "Line Integrals & Green", "s": 3, "ty": "mc", "q": "If $f$ satisfies Laplace's equation $\\Delta f = 0$, then $\\oint_C \\frac{\\partial f}{\\partial y}dx - \\frac{\\partial f}{\\partial x}dy =$", "o": ["$0$ for all smooth simple closed curves $C$", "$f$ evaluated at endpoints", "$\\nabla f$", "$2\\pi$"], "a": 0, "x": "By Green's theorem: $\\oint_C \\frac{\\partial f}{\\partial y}dx - \\frac{\\partial f}{\\partial x}dy = \\iint_D (-f_{xx} - f_{yy}) dA = -\\iint_D \\Delta f dA = 0$ since $\\Delta f = 0$. From Exam 2020-21 Q2(b).", "r": "Exam 2020-21 Q2(b) - Laplace equation and line integrals"}, {"t": "Line Integrals & Green", "s": 2, "ty": "mc", "q": "For Green's Theorem to apply, the closed curve $C$ must be:", "o": ["Any closed curve", "Piecewise smooth, simple, closed, and positively oriented", "A straight line", "Always a circle"], "a": 1, "x": "Green's Theorem requires: $C$ is piecewise smooth, simple (no self-intersections), closed, and positively oriented (counter-clockwise). $D$ is the region bounded by $C$.", "r": "Exam 2018-19 Q10(a) - Green's Theorem hypotheses"}, {"t": "Line Integrals & Green", "s": 2, "ty": "fill", "q": "In Green's theorem, the orientation convention for the boundary curve is ___ (counter-clockwise), so that the region is on the left as you traverse the curve.", "a": "positive", "x": "Positively oriented means counter-clockwise — the interior region is always to the left as you traverse the curve.", "r": "Green's Theorem orientation"}, {"t": "Stokes & Divergence Theorems", "s": 3, "ty": "mc", "q": "Stokes' Theorem relates the surface integral of curl to:", "o": ["A volume integral", "A line integral around the boundary curve", "The divergence", "The gradient"], "a": 1, "x": "Stokes' Theorem: $\\iint_S (\\nabla\\times\\mathbf{F})\\cdot\\mathbf{n} dS = \\oint_{\\partial S} \\mathbf{F}\\cdot d\\mathbf{r}$. The surface integral of curl equals the line integral around the boundary.", "r": "Exam 2018-19 Q11 - Stokes' Theorem"}, {"t": "Stokes & Divergence Theorems", "s": 3, "ty": "mc", "q": "Stokes' Theorem requires the surface $S$ to be:", "o": ["Closed", "Smooth, orientable, with piecewise smooth boundary", "A plane only", "Any subset of $\\mathbb{R}^3$"], "a": 1, "x": "Stokes' Theorem hypotheses: $S$ is a smooth orientable surface whose boundary $\\partial S$ is a simple, piecewise smooth, closed curve. The orientation of $\\partial S$ must be consistent with the surface normal.", "r": "Exam 2018-19 Q11(a) - Stokes' Theorem hypotheses"}, {"t": "Stokes & Divergence Theorems", "s": 3, "ty": "mc", "q": "The limit $\\lim_{\\epsilon\\to 0}\\frac{1}{\\pi\\epsilon^2}\\oint_{S_\\epsilon}\\mathbf{F}\\cdot d\\mathbf{r} = \\mathbf{n}\\cdot\\text{curl}(\\mathbf{F})(p_0)$ shows:", "o": ["Divergence as a limit of flux", "Curl as circulation per unit area", "Gradient as a directional derivative", "The fundamental theorem of calculus"], "a": 1, "x": "This limit expresses curl as the circulation per unit area in the plane perpendicular to $\\mathbf{n}$. It's the curl analogue of divergence as flux per unit volume. From Exam 2020-21 Q2(c).", "r": "Exam 2020-21 Q2(c) - Curl as circulation density"}, {"t": "Stokes & Divergence Theorems", "s": 2, "ty": "mc", "q": "Gauss' Divergence Theorem states: $\\iiint_W \\nabla\\cdot\\mathbf{F} dV =$", "o": ["$\\iint_{\\partial W} \\mathbf{F}\\cdot\\mathbf{n} dS$", "$\\oint_{\\partial W} \\mathbf{F}\\cdot d\\mathbf{r}$", "$\\iint_{\\partial W} (\\nabla\\times\\mathbf{F})\\cdot\\mathbf{n} dS$", "$\\nabla\\cdot\\mathbf{F}$ evaluated at the centroid"], "a": 0, "x": "Gauss' Divergence Theorem: $\\iiint_W \\nabla\\cdot\\mathbf{F} dV = \\iint_{\\partial W} \\mathbf{F}\\cdot\\mathbf{n} dS$. The volume integral of divergence equals the flux through the closed boundary surface.", "r": "Exam 2024-25 Q4(b) - Divergence theorem"}, {"t": "Stokes & Divergence Theorems", "s": 2, "ty": "fill", "q": "If $\\mathbf{t}(x,y,z) = x\\mathbf{i} + y\\mathbf{j} + z\\mathbf{k}$, then $\\nabla\\cdot\\mathbf{t} =$ ___", "a": "3", "x": "$\\nabla\\cdot\\mathbf{t} = \\frac{\\partial x}{\\partial x} + \\frac{\\partial y}{\\partial y} + \\frac{\\partial z}{\\partial z} = 1+1+1 = 3$. Using the Divergence Theorem: $V = \\frac{1}{3}\\iint_{\\partial W} \\mathbf{t}\\cdot\\mathbf{n} dS$. From Exam 2021-22 Q2(b).", "r": "Exam 2021-22 Q2(b) - Volume via divergence theorem"}, {"t": "Surface Integrals & Flux", "s": 2, "ty": "mc", "q": "The flux of $\\mathbf{F}$ across a surface $S$ with unit normal $\\mathbf{n}$ is:", "o": ["$\\iint_S \\mathbf{F} dS$", "$\\iint_S \\mathbf{F}\\cdot\\mathbf{n} dS$", "$\\iint_S \\nabla\\times\\mathbf{F} dS$", "$\\iint_S \\nabla\\cdot\\mathbf{F} dS$"], "a": 1, "x": "Flux = $\\iint_S \\mathbf{F}\\cdot\\mathbf{n} dS$, the surface integral of the normal component of $\\mathbf{F}$. This measures how much of the field passes through the surface.", "r": "Surface integrals - Flux definition"}, {"t": "Surface Integrals & Flux", "s": 2, "ty": "mc", "q": "To compute the area of a parametric surface $r(u,v)$, the formula is:", "o": ["$\\iint |r_u \\times r_v| du dv$", "$\\iint r(u,v) du dv$", "$\\iint |r_u + r_v| du dv$", "$\\iint r_u \\cdot r_v du dv$"], "a": 0, "x": "Surface area = $\\iint |r_u \\times r_v| du dv$. The magnitude of the cross product of tangent vectors gives the area element: $dS = |r_u \\times r_v| du dv$.", "r": "Surface integrals - Area element"}, {"t": "Constrained Optimization", "s": 2, "ty": "mc", "q": "For Cobb-Douglas $f(x,y) = 100x^{3/4}y^{1/4}$ with budget $20x+25y=5000$, the max production uses:", "o": ["Set $\\nabla f = 0$", "Lagrange multipliers with constraint $20x+25y=5000$", "Set $x=y$", "Integrate the production function"], "a": 1, "x": "This is constrained optimization: maximize $f(x,y)=100x^{3/4}y^{1/4}$ subject to $20x+25y=5000$. Use Lagrange multipliers: $\\nabla f = \\lambda\\nabla g$ where $g(x,y)=20x+25y-5000$. From Exam 2018-19 Q5.", "r": "Exam 2018-19 Q5 - Cobb-Douglas optimization"}, {"t": "Taylor Polynomials", "s": 2, "ty": "mc", "q": "The Taylor polynomial of degree 3 about $(0,0)$ for $f(x,y)=e^{x-2y}$ involves:", "o": ["Only first derivatives", "Partial derivatives up to order 3 evaluated at $(0,0)$", "Only the function value at $(0,0)$", "Integration of $f$"], "a": 1, "x": "The Taylor polynomial of degree $k$ about $(0,0)$ uses all partial derivatives of $f$ up to order $k$ evaluated at $(0,0)$. For $k=3$: $f(0,0) + (xf_x + yf_y) + \\frac{1}{2!}(x^2f_{xx} + 2xyf_{xy} + y^2f_{yy}) + \\frac{1}{3!}(\\cdots)$. From Exam 2018-19 Q6.", "r": "Exam 2018-19 Q6 - Taylor polynomial"}, {"t": "Taylor Polynomials", "s": 1, "ty": "fill", "q": "For $f(x,y) = e^{x-2y}$, all partial derivatives at $(0,0)$ of order $n$ equal ___", "a": "1", "x": "For $f(x,y)=e^{x-2y}$: $f_x = e^{x-2y}$, $f_y = -2e^{x-2y}$. At $(0,0)$: $f(0,0)=1$, $f_x=1$, $f_y=-2$, $f_{xx}=1$, $f_{xy}=-2$, $f_{yy}=4$, etc. The pattern involves powers of $1$ and $-2$.", "r": "Exam 2018-19 Q6 - Taylor series for exponential"}, {"t": "Level Curves & Visualization", "s": 3, "ty": "mc", "q": "A vertical section of $f(x,y)$ at $y=y_0$ in the direction of $x$ is:", "o": ["The curve $f(x,y)=c$", "The graph of the single-variable function $g(x) = f(x, y_0)$", "The intersection with a horizontal plane", "The gradient of $f$"], "a": 1, "x": "A vertical section fixes one variable and plots the function against the other: $g(x) = f(x, y_0)$. This is like taking a 'slice' of the surface perpendicular to the $y$-axis at $y=y_0$.", "r": "Exam 2018-19 Q2(a) / Exam 2023-24 Q1(a) - Vertical section"}, {"t": "Level Curves & Visualization", "s": 3, "ty": "mc", "q": "A level curve of $f(x,y)$ at height $h$ is the set $\\{(x,y): f(x,y) = h\\}$. Which is FALSE?", "o": ["A level curve is always a graph of a function of a single variable", "Level curves are the 2D analogue of contour lines", "The gradient is perpendicular to level curves", "Level curves help visualize 3D surfaces in 2D"], "a": 0, "x": "A level curve is NOT always the graph of a single-variable function. Counterexample: $f(x,y) = x^2 + y^2$ at height 1 gives the circle $x^2+y^2=1$, which is NOT a function graph (fails vertical line test). From Exam 2018-19 Q2(b).", "r": "Exam 2018-19 Q2(b) / Exam 2023-24 Q1(b) - Level curve counterexample"}, {"t": "Level Curves & Visualization", "s": 2, "ty": "mc", "q": "For $f(x,y) = 100 - x^2 - y^2$, the level curve at height 75 is:", "o": ["A parabola", "A circle of radius 5", "A hyperbola", "A point at $(0,0)$"], "a": 1, "x": "$100-x^2-y^2 = 75 \\Rightarrow x^2+y^2 = 25$. This is a circle of radius 5 centered at the origin. The gradient $\\nabla f = (-2x, -2y)$ is perpendicular to this circle. From Exam 2020-21 Q1(a).", "r": "Exam 2020-21 Q1(a) - Level curve of paraboloid"}, {"t": "Curves & Parametrization", "s": 2, "ty": "mc", "q": "If $r(t)$ is a smooth path with $\\frac{d}{dt}r(t) \\neq 0$ and $|r(t)|$ is constant, then:", "o": ["$r(t)$ and $r'(t)$ are parallel", "$r(t)$ and $r'(t)$ are perpendicular", "$r(t) = 0$", "$r'(t) = 0$"], "a": 1, "x": "If $|r(t)| = c$ (constant), then $r(t)\\cdot r(t) = c^2$. Differentiating: $2r(t)\\cdot r'(t) = 0$, so $r(t) \\perp r'(t)$. A particle moving on a sphere has velocity perpendicular to position. From Exam 2024-25 Q2(b).", "r": "Exam 2024-25 Q2(b) - Path on constant radius"}, {"t": "Curves & Parametrization", "s": 2, "ty": "fill", "q": "$\\frac{d}{dt}(r(t)\\cdot r(t)) = 2r(t) \\cdot$ ___", "a": "r'(t)", "x": "$\\frac{d}{dt}(r(t)\\cdot r(t)) = r'(t)\\cdot r(t) + r(t)\\cdot r'(t) = 2r(t)\\cdot r'(t)$. This is a key identity used in proving orthogonality for constant-length paths.", "r": "Exam 2024-25 Q2(b)(i) - Derivative of dot product"}, {"t": "Double Integrals Applications", "s": 2, "ty": "mc", "q": "To verify $f(x) = \\frac{e^{-(x-5)^2/18}}{\\sqrt{18\\pi}}$ is a probability density, you must:", "o": ["Show $f(x) \\geq 0$ only", "Show $f(x) \\geq 0$ AND $\\int_{-\\infty}^{\\infty} f(x) dx = 1$", "Find the maximum of $f$", "Take the derivative of $f$"], "a": 1, "x": "A density must satisfy: (i) $f(x) \\geq 0$ for all $x$, and (ii) $\\int_{-\\infty}^{\\infty} f(x) dx = 1$. The integral involves the Gaussian integral $\\int_{-\\infty}^{\\infty} e^{-u^2} du = \\sqrt{\\pi}$. From Exam 2020-21 Q1(c).", "r": "Exam 2020-21 Q1(c) - Normal distribution density verification"}, {"t": "Stationary Points & Classification", "s": 2, "ty": "mc", "q": "The relationship between singular and critical points:", "o": ["They are the same", "Every singular point is a critical point, but not conversely", "Every critical point is a singular point", "They are unrelated"], "a": 1, "x": "A singular point is where $\\nabla f$ does not exist. A critical point is where $\\nabla f = 0$ OR does not exist. So singular ⊂ critical. This was a T/F question in Exam 2024-25 Q1(a)(ii).", "r": "Exam 2024-25 Q1(a)(ii) - Singular vs critical points"}, {"t": "Stokes & Divergence Theorems", "s": 2, "ty": "mc", "q": "For Stokes' Theorem to hold, $\\mathbf{F}$ must be:", "o": ["Conservative", "Smooth (not necessarily conservative)", "Divergence-free", "Constant"], "a": 1, "x": "Stokes' Theorem does NOT require $\\mathbf{F}$ to be conservative. It applies to any smooth vector field defined on an open set containing the surface. This was a T/F in Exam 2024-25 Q1(a)(iv).", "r": "Exam 2024-25 Q1(a)(iv) - Stokes' Theorem hypotheses"}, {"t": "Change of Variables & Jacobian", "s": 2, "ty": "mc", "q": "For the integral $\\iint_T \\sin(\\frac{x-y}{x+y}) dA$ over triangle $(0,0),(2,0),(0,2)$, the best substitution is:", "o": ["$u=x, v=y$", "$u=x-y, v=x+y$", "$u=xy, v=x/y$", "Polar coordinates"], "a": 1, "x": "The substitution $u=x-y, v=x+y$ simplifies the integrand to $\\sin(u/v)$. Compute the Jacobian and adjust limits. The triangle transforms to a new region in $uv$-coordinates. From Exam 2022-23 Q3(b).", "r": "Exam 2022-23 Q3(b) - Change of variables in double integral"}, {"t": "Stokes & Divergence Theorems", "s": 2, "ty": "mc", "q": "To prove no streamline is a closed curve when $\\nabla\\cdot\\mathbf{F} \\neq 0$, one uses:", "o": ["Green's Theorem via contradiction", "Stokes' Theorem", "Lagrange multipliers", "The chain rule"], "a": 0, "x": "If a streamline $C$ were a closed curve: $\\oint_C \\mathbf{F}\\cdot\\mathbf{n} ds = 0$ (since $\\mathbf{F}$ is tangent, $\\mathbf{F}\\perp\\mathbf{n}$). But by Green's/Divergence theorem: $\\iint_D \\nabla\\cdot\\mathbf{F} dA = 0$. Contradiction since $\\nabla\\cdot\\mathbf{F} \\neq 0$. From Exam 2023-24 Q4.", "r": "Exam 2023-24 Q4 - Streamline proof via contradiction"}, {"t": "Double & Multiple Integrals", "s": 2, "ty": "mc", "q": "To compute the mass of a solid cone with density $f(x,y,z)$, use:", "o": ["$\\iiint_C f(x,y,z) dV$", "$\\iint_C f dA$", "$\\int_C f ds$", "$f(\\text{centroid}) \\times \\text{Volume}$"], "a": 0, "x": "Mass = $\\iiint_C \\rho(x,y,z) dV$ where $\\rho$ is the density function. In cylindrical coordinates, set up the appropriate limits for the cone. From Exam 2023-24 Q3.", "r": "Exam 2023-24 Q3 - Mass via triple integral"}, {"t": "Directional Derivatives", "s": 2, "ty": "fill", "q": "The gradient vector $\\nabla f(a)$ points in the direction of ___ rate of increase of $f$ at $a$.", "a": "maximum", "x": "$\\nabla f(a)$ points in the direction of steepest ASCENT (maximum rate of increase). $-\\nabla f(a)$ points in the direction of steepest descent.", "r": "Lecture 7 - Gradient direction"}, {"t": "Surface Integrals & Flux", "s": 2, "ty": "mc", "q": "To find a surface parametrization for a triangle with vertices $P_1,P_2,P_3$:", "o": ["Use $r(u,v) = P_1 + u(P_2-P_1) + v(P_3-P_1)$ with $u,v \\geq 0, u+v \\leq 1$", "Use polar coordinates", "Use only one parameter", "Use $x+y+z=1$"], "a": 0, "x": "A triangle can be parametrized as a convex combination: $r(u,v) = P_1 + u(P_2-P_1) + v(P_3-P_1)$ where $u,v \\geq 0$ and $u+v \\leq 1$. From Exam 2024-25 Q3(a).", "r": "Exam 2024-25 Q3(a) - Triangle parametrization"}, {"t": "Stationary Points & Classification", "s": 2, "ty": "mc", "q": "If $\\nabla f(x,y,z)$ is parallel to the position vector $(x,y,z)$ for all points, and $\\nabla f(0,0,1)\\cdot k < 0$, then:", "o": ["$f$ has many stationary points", "$f$ has no stationary points (except possibly at origin)", "$f$ is constant", "$f$ has a saddle point everywhere"], "a": 1, "x": "If $\\nabla f$ is parallel to the position vector, then on any sphere centered at the origin, the gradient is radial. With the additional condition, one can show $f$ decreases radially outward, so no stationary points (other than possibly the origin). From Exam 2021-22 Q2(a).", "r": "Exam 2021-22 Q2(a) - Gradient parallel to position vector"}, {"t": "Curves & Parametrization", "s": 2, "ty": "mc", "q": "Two parametrizations $r,s:[0,1]\\to\\mathbb{R}^n$ of a curve $C$ have opposite orientations if:", "o": ["$r(0)=s(0)$ and $r(1)=s(1)$", "$r(0)=s(1)$ and $r(1)=s(0)$", "$r$ and $s$ are different functions", "$r'(t) = s'(t)$ for all $t$"], "a": 1, "x": "Opposite orientation means the start of one is the end of the other: $r(0)=s(1)$ and $r(1)=s(0)$. In this case, $\\int_C \\mathbf{F}\\cdot dr = -\\int_C \\mathbf{F}\\cdot ds$. From Exam 2021-22 Q2(b).", "r": "Exam 2021-22 Q2(b) - Opposite orientations"}, {"t": "Line Integrals & Green", "s": 2, "ty": "mc", "q": "The line integral $\\oint_C (f\\nabla g + g\\nabla f)\\cdot d\\mathbf{r}$ over a closed curve equals:", "o": ["$0$ by Green's theorem (the integrand is a gradient: $\\nabla(fg)$)", "$f+g$", "$fg$", "$\\nabla f \\times \\nabla g$"], "a": 0, "x": "$f\\nabla g + g\\nabla f = \\nabla(fg)$. The line integral of a gradient over a closed curve is ZERO by the Fundamental Theorem of Line Integrals. Appeared in Exam 2018-19 Q8 and Exam 2023-24 Q2(c).", "r": "Exam 2018-19 Q8 / Exam 2023-24 Q2(c) - Gradient product rule"}, {"t": "Surface Integrals & Flux", "s": 1, "ty": "mc", "q": "The surface area of a surface of revolution obtained by rotating $x=f(y)$ about the $y$-axis:", "o": ["$\\int 2\\pi f(y) dy$", "$\\int 2\\pi f(y)\\sqrt{1+(f'(y))^2} dy$", "$\\int \\pi f(y)^2 dy$", "$\\int f(y) dy$"], "a": 1, "x": "Surface area of revolution about y-axis: $A = \\int_a^b 2\\pi f(y)\\sqrt{1+(f'(y))^2} dy$. This comes from the parametric surface area formula. From Exam 2021-22 Q3.", "r": "Exam 2021-22 Q3 - Surface of revolution area"}, {"t": "Line Integrals & Green", "s": 1, "ty": "mc", "q": "Green's first identity: $\\iint_E f\\Delta g dA = \\oint_{\\partial E} f(\\nabla g)\\cdot\\mathbf{n} ds - \\iint_E \\nabla f\\cdot\\nabla g dA$. If $l$ satisfies $\\Delta l=0$ and vanishes on $\\partial E$, then:", "o": ["$\\iint_E |\\nabla l|^2 dA = l(0,0)$", "$\\iint_E |\\nabla l|^2 dA = 0$", "$\\iint_E |\\nabla l|^2 dA = \\infty$", "Cannot be determined"], "a": 1, "x": "Set $f=g=l$ in Green's first identity. Since $l=0$ on $\\partial E$, the boundary term vanishes: $\\oint l(\\nabla l)\\cdot\\mathbf{n} ds = 0$. Since $\\Delta l = 0$, the left side is $\\iint_E l\\cdot 0 dA = 0$. So $0 = 0 - \\iint_E |\\nabla l|^2 dA$, meaning $\\iint_E |\\nabla l|^2 dA = 0$. From Exam 2022-23 Q4.", "r": "Exam 2022-23 Q4 - Laplace equation and Green's identity"}, {"t": "Constrained Optimization", "s": 2, "ty": "mc", "q": "For maximizing a Cobb-Douglas function $f(x,y) = 100x^{3/4}y^{1/4}$ subject to $20x+25y=5000$, the Lagrange equations give $x$ proportional to:", "o": ["$y$", "$y$ with coefficient from the budget constraint ratio", "$x = y$", "No relationship between $x$ and $y$"], "a": 1, "x": "From $\\nabla f = \\lambda\\nabla g$: $75x^{-1/4}y^{1/4} = 20\\lambda$ and $25x^{3/4}y^{-3/4} = 25\\lambda$. Dividing: $3y/x = 4/5$, so $y = 4x/15$. The budget constraint gives optimal $x$ and $y$.", "r": "Exam 2018-19 Q5 - Cobb-Douglas solution"}, {"t": "Double & Multiple Integrals", "s": 2, "ty": "mc", "q": "For the triple integral $\\iiint_W (2+x^2+y^2) dV$ over the region above $z=3$ inside $x^2+y^2+z^2=25$, use:", "o": ["Cartesian coordinates", "Cylindrical coordinates $(r,\\theta,z)$", "Spherical coordinates", "Polar coordinates"], "a": 1, "x": "Cylindrical coordinates are ideal: the region is symmetric about the z-axis. $x^2+y^2=r^2$, sphere: $r^2+z^2=25$, $z \\geq 3$. Limits: $\\theta\\in[0,2\\pi]$, $z\\in[3,5]$, $r\\in[0,\\sqrt{25-z^2}]$. From Exam 2018-19 Q9(a).", "r": "Exam 2018-19 Q9(a) - Triple integral in cylindrical coordinates"}, {"t": "Change of Variables & Jacobian", "s": 1, "ty": "fill", "q": "In cylindrical coordinates, the volume element is $dV = r\\,dr\\,d\\theta\\,dz$. In spherical coordinates, $dV =$ ___", "a": "rho^2 sin phi", "x": "Spherical: $x=\\rho\\sin\\phi\\cos\\theta$, $y=\\rho\\sin\\phi\\sin\\theta$, $z=\\rho\\cos\\phi$. Jacobian = $\\rho^2\\sin\\phi$. So $dV = \\rho^2\\sin\\phi d\\rho d\\phi d\\theta$.", "r": "Spherical coordinates volume element"}, {"t": "Directional Derivatives", "s": 1, "ty": "fill", "q": "For a unit vector $u$, the directional derivative $D_u f(a)$ equals $|\\nabla f(a)| \\cdot$ ___, where $\\theta$ is the angle between $\\nabla f(a)$ and $u$.", "a": "cos theta", "x": "$D_u f(a) = \\nabla f(a)\\cdot u = |\\nabla f(a)|\\cos(\\theta)$. Maximum when $\\cos\\theta=1$ ($u$ parallel to gradient), zero when $\\cos\\theta=0$ ($u$ perpendicular).", "r": "Lecture 6 - Directional derivative and cosine"}, {"t": "Stationary Points & Classification", "s": 1, "ty": "fill", "q": "In the leading minor test for $n=2$, if $\\det(H_1) > 0$ and $\\det(H) > 0$, the stationary point is a local ___", "a": "minimum", "x": "$\\det(H_1)=f_{xx}>0$ and $\\det(H)=f_{xx}f_{yy}-f_{xy}^2>0$ → local minimum. Both conditions must hold.", "r": "Lecture 8 - Leading minor test summary"}, {"t": "Differentiability & Tangent Planes", "s": 1, "ty": "fill", "q": "For a surface $g(x,y,z)=0$, the normal vector at point $P$ is $\\nabla g(P)$. The tangent plane equation is $\\nabla g(P) \\cdot (x-P_1, y-P_2, z-P_3) =$ ___", "a": "0", "x": "The tangent plane equation: $\\nabla g(P)\\cdot((x,y,z)-P) = 0$, i.e., $g_x(P)(x-P_1)+g_y(P)(y-P_2)+g_z(P)(z-P_3) = 0$.", "r": "Lecture 7 - Tangent plane to level surface"}];
+</script>
+<script>
+(function(){
+var Q = QDATA;
+if (!Q || Q.length === 0) { document.body.innerHTML = '<h1>Error: No questions loaded</h1>'; return; }
+
+var filteredQ = Q.slice();
+var currentIdx = 0;
+var answered = {};
+var wrongSet = new Set();
+try { var saved = JSON.parse(localStorage.getItem('mva_wrong') || '[]'); saved.forEach(function(i){ wrongSet.add(i); }); } catch(e){}
+var topicFilter = 'all';
+var starFilter = 'all';
+
+function saveWrong(){ localStorage.setItem('mva_wrong', JSON.stringify(Array.from(wrongSet))); updateWrongCount(); }
+
+function show(id){ ['homeScreen','quizScreen','finishScreen','wrongScreen'].forEach(function(s){ document.getElementById(s).classList.add('hidden'); }); document.getElementById(id).classList.remove('hidden'); }
+
+function initHome(){
+  var topics = {};
+  Q.forEach(function(q){ topics[q.t] = true; });
+  var html = '<button class="chip active" data-topic="all">全部</button>';
+  Object.keys(topics).forEach(function(t){ html += '<button class="chip" data-topic="'+t+'">'+t+'</button>'; });
+  document.getElementById('topicChips').innerHTML = html;
+  document.getElementById('matchCount').textContent = Q.length;
+  updateWrongCount();
+  document.getElementById('btnStart').onclick = startQuiz;
+  document.getElementById('btnWrongHome').onclick = showWrongList;
+
+  document.getElementById('topicChips').onclick = function(e){
+    if (e.target.classList.contains('chip')) {
+      topicFilter = e.target.dataset.topic;
+      var chips = document.querySelectorAll('#topicChips .chip');
+      chips.forEach(function(c){ c.classList.toggle('active', c.dataset.topic === topicFilter); });
+      applyFilters();
+    }
+  };
+
+  document.getElementById('starChips').onclick = function(e){
+    if (e.target.classList.contains('chip')) {
+      starFilter = e.target.dataset.stars;
+      var chips = document.querySelectorAll('#starChips .chip');
+      chips.forEach(function(c){ c.classList.toggle('active', c.dataset.stars === starFilter); });
+      applyFilters();
+    }
+  };
+}
+
+function applyFilters(){
+  filteredQ = Q.filter(function(q){
+    if (topicFilter !== 'all' && q.t !== topicFilter) return false;
+    if (starFilter !== 'all' && q.s !== parseInt(starFilter)) return false;
+    return true;
+  });
+  document.getElementById('matchCount').textContent = filteredQ.length;
+}
+
+function updateWrongCount(){
+  var cnt = wrongSet.size;
+  document.getElementById('wrongCountHome').textContent = cnt;
+  document.getElementById('btnWrongHome').style.display = cnt > 0 ? '' : 'none';
+}
+
+function startQuiz(){
+  if (filteredQ.length === 0) { alert('No questions match filters'); return; }
+  currentIdx = 0; answered = {};
+  show('quizScreen');
+  renderQ();
+}
+
+function renderQ(){
+  var q = filteredQ[currentIdx];
+  var total = filteredQ.length;
+  document.getElementById('progressFill').style.width = ((currentIdx+1)/total*100)+'%';
+  document.getElementById('progressLabel').textContent = (currentIdx+1)+'/'+total;
+
+  var starsHtml = q.s===3?'⭐⭐⭐ 高频':q.s===2?'⭐⭐ 中频':'⭐ 低频';
+  document.getElementById('badgeRow').innerHTML = '<span class="badge">'+q.t+'</span><span class="badge imp">'+starsHtml+'</span><span class="badge" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0">'+(q.ty==='mc'?'选择题':'填空题')+'</span>';
+
+  var key = currentIdx;
+  var html = '<div class="q-type">第 '+(currentIdx+1)+' 题 - '+(q.ty==='mc'?'单选题':'填空题')+'</div>';
+  html += '<div class="q-title">'+q.q+'</div>';
+
+  var hasAnswer = (answered[key] !== undefined);
+
+  if (q.ty === 'mc') {
+    html += '<div class="options">';
+    q.o.forEach(function(opt, i){
+      var cls = 'opt-btn';
+      if (hasAnswer) {
+        if (i === q.a) cls += ' show-correct';
+        else if (i === answered[key]) cls += ' wrong';
+      }
+      html += '<button class="'+cls+'" data-idx="'+i+'" '+(hasAnswer?'disabled':'')+'><strong>'+String.fromCharCode(65+i)+'.</strong> '+opt+'</button>';
+    });
+    html += '</div>';
+  } else {
+    html += '<input type="text" class="fill-input" id="fillInput" placeholder="输入答案..." '+(hasAnswer?'disabled':'')+'>';
+    html += '<button class="fill-submit" id="fillSubmit" '+(hasAnswer?'disabled':'')+'>提交</button>';
+  }
+
+  if (hasAnswer) {
+    var isCorrect = q.ty==='mc' ? answered[key]===q.a : checkFill(answered[key], q.a);
+    html += '<div class="explain show"><strong>'+(isCorrect?'✓ 正确!':'✗ 错误')+'</strong><br><br>'+q.x+'<span class="ref">'+q.r+'</span></div>';
+  } else {
+    html += '<div class="explain" id="explainBox"></div>';
+  }
+
+  document.getElementById('qCard').innerHTML = html;
+  document.getElementById('btnPrev').disabled = currentIdx === 0;
+  document.getElementById('btnNext').textContent = (currentIdx >= total-1 && hasAnswer) ? '查看成绩' : '下一题';
+
+  if (q.ty === 'mc' && !hasAnswer) {
+    var btns = document.querySelectorAll('.opt-btn');
+    btns.forEach(function(b){ b.onclick = function(){ answerMC(parseInt(b.dataset.idx)); }; });
+  }
+  if (q.ty === 'fill' && !hasAnswer) {
+    var submitBtn = document.getElementById('fillSubmit');
+    if (submitBtn) submitBtn.onclick = answerFill;
+  }
+
+  window.scrollTo(0,0);
+  if (typeof renderMathInElement !== "undefined") {
+    setTimeout(function(){
+      renderMathInElement(document.getElementById("qCard"), {
+        delimiters: [
+          {left: "$$", right: "$$", display: true},
+          {left: "$", right: "$", display: false}
+        ],
+        throwOnError: false
+      });
+      var explainBox = document.getElementById("explainBox");
+      if (explainBox && explainBox.classList.contains("show")) {
+        renderMathInElement(explainBox, {delimiters: [{left: "$", right: "$", display: false},{left: "$$", right: "$$", display: true}], throwOnError: false});
+      }
+    }, 50);
+  }
+}
+
+function answerMC(choice){
+  var q = filteredQ[currentIdx];
+  answered[currentIdx] = choice;
+  if (choice !== q.a) wrongSet.add(currentIdx); else wrongSet.delete(currentIdx);
+  saveWrong(); renderQ();
+}
+
+function answerFill(){
+  var input = document.getElementById('fillInput');
+  if (!input) return;
+  var val = input.value.trim();
+  if (!val) return;
+  var q = filteredQ[currentIdx];
+  answered[currentIdx] = val;
+  if (!checkFill(val, q.a)) wrongSet.add(currentIdx); else wrongSet.delete(currentIdx);
+  saveWrong(); renderQ();
+}
+
+function checkFill(user, correct){
+  var u = user.toLowerCase().replace(/\s+/g,'').replace(/%/g,'');
+  var c = correct.toLowerCase().replace(/\s+/g,'').replace(/%/g,'');
+  u = u.replace(/\$/g,'').replace(/[{}]/g,'');
+  c = c.replace(/\$/g,'').replace(/[{}]/g,'');
+  var un = parseFloat(u), cn = parseFloat(c);
+  if (!isNaN(un) && !isNaN(cn)) return Math.abs(un-cn) < Math.max(0.01, cn*0.03);
+  return u === c || u.replace(/\\/g,'') === c.replace(/\\/g,'');
+}
+
+function nextQ(){
+  if (answered[currentIdx] === undefined && filteredQ[currentIdx].ty === 'fill') { answerFill(); return; }
+  if (currentIdx >= filteredQ.length - 1) { showFinish(); return; }
+  currentIdx++; renderQ();
+}
+
+function prevQ(){ if (currentIdx>0){ currentIdx--; renderQ(); } }
+
+function showFinish(){
+  show('finishScreen');
+  var total = filteredQ.length, correct = 0;
+  filteredQ.forEach(function(q,i){
+    if (answered[i] !== undefined){
+      if (q.ty==='mc' ? answered[i]===q.a : checkFill(answered[i],q.a)) correct++;
+    }
+  });
+  var wrong = total - correct, pct = total>0?Math.round(correct/total*100):0;
+  var emoji = pct>=90?'🎉':pct>=70?'👍':pct>=50?'📚':'💪';
+  document.getElementById('finishContent').innerHTML = '<h2>'+emoji+' 完成!</h2><div class="score">'+pct+'<span style="font-size:24px">%</span></div><div class="stat-row"><div class="stat"><div class="n" style="color:#16a34a">'+correct+'</div><div class="l">正确</div></div><div class="stat"><div class="n" style="color:#dc2626">'+wrong+'</div><div class="l">错误</div></div><div class="stat"><div class="n">'+total+'</div><div class="l">总计</div></div></div>'+(wrong>0?'<p style="margin-top:16px;color:#555">错题已保存到错题集</p>':'<p style="margin-top:16px;color:#16a34a">全部正确!</p>');
+}
+
+function showWrongList(){
+  show('wrongScreen');
+  var container = document.getElementById('wrongContent');
+  if (wrongSet.size === 0) {
+    container.innerHTML = '<div class="finish"><h2>📋</h2><p>还没有错题</p></div>';
+    return;
+  }
+  var html = '<p style="color:#555;margin-bottom:16px">共 <strong>'+wrongSet.size+'</strong> 道错题</p>';
+  var indices = Array.from(wrongSet).map(Number).sort(function(a,b){return a-b;});
+  indices.forEach(function(idx){
+    var q = Q[idx];
+    if (!q) return;
+    html += '<div class="wrong-item"><div class="q">'+(idx+1)+'. ['+q.t+'] '+q.q+'</div><div class="a">你的答案: <span style="color:#dc2626">'+(answered[idx]||'(未作答)')+'</span> | 正确答案: <span>'+ (q.ty==='mc'?q.o[q.a]:q.a) +'</span></div><div style="font-size:13px;color:#555;margin-top:6px">'+q.x+'</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function clearWrong(){ if(confirm('确定清空所有错题?')){ wrongSet.clear(); saveWrong(); showWrongList(); } }
+
+function goHome(){ show('homeScreen'); applyFilters(); updateWrongCount(); }
+
+document.getElementById('btnNext').onclick = nextQ;
+document.getElementById('btnPrev').onclick = prevQ;
+document.getElementById('btnHome').onclick = goHome;
+document.getElementById('btnFinishHome').onclick = goHome;
+document.getElementById('btnWrongBack').onclick = goHome;
+document.getElementById('btnClearWrong').onclick = clearWrong;
+
+initHome();
+goHome();
+})();
+</script>
+</body>
+</html>
